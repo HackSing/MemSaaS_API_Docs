@@ -1,0 +1,625 @@
+{
+    "domain_schema": {
+        "physiological_status": { //数据概览
+            "radiance": {
+                "score": 80,
+                "diff": 1, // 较昨日变化
+                "status": "Good" // 对应 Radiance 的评价等级
+            },
+            // 生理数据状态 (Key Metrics)
+            "glycometabolism": {
+                "current_glycometabolism": 7.6, //单位mmol/L
+                "status": "Stable Range",
+                "trend": "rise"
+            },
+            "skin": {
+                "skin_score": 80,
+                "status": "Needs Care",
+                "key_issue": "T-zone oiliness" // 仅存最严重的一个问题，省 Token
+            },
+            "heart": {
+                "current_heart": 80, //单位 bpm
+                "status": "Check Details"
+            },
+            "vitality": {
+                "vitality_score": 30,
+                "status": "Moderately Active"
+            },
+            "sleep": {
+                "sleep_begin_time": "2026-01-15 15:50:13", //入睡时间
+                "sleep_end_time": "2026-01-15 16:50:13", //醒来时间
+                "sleep_score": 80,
+                "status": "Quality Rest"
+            },
+            "stress": {
+                "stress_value": 30,
+                "status": "Well Balanced"
+            },
+            "oxygen": {
+                "current_oxygen": 0.98
+            },
+            "step": {
+                "current_step": 200
+            },
+            "sport": {
+                "current_sport": "Swimming"
+            },
+            "calories": {
+                "left_calories": 555 // 剩余额度
+            }
+        },
+        "radiance": { //魅力数据
+            "daily": { //每日主动更新分数和评价
+                "total_score": 80, //总分，总分100，不保留小数
+                "components": {
+                    "glycometabolism_score": 80, //糖代谢分，总分100，不保留小数
+                    "sleep_score": 80, //睡眠分，总分100，不保留小数
+                    "vitality_score": 80, //活力分，总分100，不保留小数
+                    "skin_score": 80, //皮肤分，总分100，不保留小数
+                    "stress_score": 80 //压力分，总分100，不保留小数
+                },
+                "latest_evaluation": { //某天的魅力评价，由AI输出
+                    "timestamp": "2026-01-15 15:50:13", //时间戳
+                    "score_snapshot": {
+                        "new": 80, //今日分数，不保留小数
+                        "old": 79, //昨日分数，不保留小数
+                        "diff": 1 //分数差值，不保留小数
+                    },
+                    "evaluation_text": "you are in good shape", //评价文本
+                    "trend": "rise" //趋势
+                }
+            },
+            "weekly_stats": { //每周统计
+                "avg_total_score": 80, //平均总分
+                "avg_components": {
+                    "glycometabolism_score": 80, //糖代谢分，总分100
+                    "sleep_score": 80, //睡眠分，总分100
+                    "vitality_score": 80, //活力分，总分100
+                    "skin_score": 80, //皮肤分，总分100
+                    "stress_score": 80 //压力分，总分100
+                },
+                "latest_evaluation": { //最近一周的魅力评价，由AI输出
+                    "timestamp": "2026-01-15 15:50:13", //时间戳
+                    "score_snapshot": {
+                        "new": 80, //这周分数
+                        "old": 60, //上周分数
+                        "diff": 20 //分数差值
+                    },
+                    "evaluation_text": "you are in good shape", //评价文本
+                    "trend": "rise" //趋势
+                }
+            },
+            "monthly_stats": { //每月统计
+                "avg_total_score": 80, //平均总分
+                "avg_components": {
+                    "glycometabolism_score": 80, //平均糖代谢分
+                    "sleep_score": 80, //平均睡眠分
+                    "vitality_score": 80, //平均活力分
+                    "skin_score": 80, //平均皮肤分
+                    "stress_score": 80 //平均压力分
+                },
+                "latest_evaluation": { //最近一个月的魅力评价，由AI输出
+                    "timestamp": "2026-01-15 15:50:13", //时间戳
+                    "score_snapshot": {
+                        "new": 80, //这月分数
+                        "old": 88, //上月分数
+                        "diff": -8 //分数差值
+                    },
+                    "evaluation_text": "you are in bad shape", //评价文本
+                    "trend": "fall" //趋势
+                }
+            }
+        },
+        "glycometabolism": { //血糖数据
+            "realtime_status": { //实时数据
+                "current_glycometabolism": 7.6, //当前血糖值
+                "timestamp": "2026-01-15 15:50:13", //当前取值时间
+                "trend": "rise", //当前血糖趋势
+                "last_meal_time": "2026-01-15 15:50:13" //上餐时间
+            },
+            "daily_summary": { //每日数据
+                "average_glycometabolism": 7.6, //今日平均值
+                "max_value": 10.2, //今日最大值
+                "min_value": 5.1, //今日最小值
+                "max_fluctuation": 7.1, //今日最大波动
+                "time_in_range_tir": {
+                    "standard_percent": 0.873, //标准范围
+                    "high_percent": 0.127, //高血糖范围
+                    "low_percent": 0.103 //低血糖范围
+                },
+                "value_list": [ //血糖波动图表数据
+                    {
+                        "timestamp": "2026-01-15 15:50:13",
+                        "value": 7.6
+                    },
+                    {
+                        "timestamp": "2026-01-15 15:50:13",
+                        "value": 7.6
+                    }
+                ],
+                "evaluation_text": "postgrandial blood sugar is higher than normal" //评价文本，由AI输出
+            },
+            "weekly_analytics": { //每周数据
+                "avg_glycometabolism": 7.6, //平均血糖值
+                "max_value": 10.2, //最大值
+                "min_value": 5.1, //最小值
+                "sdbc": 7.1, //反映血糖的整体波动性。值越低，说明血糖值越集中，波动越小，控制越平稳。是评估“稳定性”的基础指标。
+                "cv": 0.2, //国际公认的血糖稳定性“金标准” 。它消除了平均血糖水平的影响，能更公平地比较不同人群的波动。 通常认为CV < 36%   表示血糖控制稳定。在产品中，这是衡量“控糖质量”的关键KPI。
+                "mage": 6.0, //揭示“过山车”式的血糖波动。MAGE高，意味着用户经常经历餐后飙升或夜间骤降，这种波动对血管的损害可能比单纯高血糖更大。产品可据此提示用户关注特定餐食或作息。
+                "modd": 6.0, //评估生活作息与血糖的规律性。MODD值低，说明用户每天的饮食、运动、用药非常规律，相同时点的血糖值很接近。是衡量“生活规律性”的绝佳指标。
+                "avg_value_list": [ //血糖图表数据数组（日期、血糖平均值）
+                    {
+                        "static_date": "2026-01-01", // "2026-01-01",
+                        "value": 10
+                    }
+                ],
+                "tir_stats": { //TIR数组（日期、平均值）
+                    "avg_normal_percent": 0.99, //平均百分比
+                    "avg_tir_list": [
+                        {
+                            "static_date": "2026-01-01", // "2026-01-01",
+                            "value": 10
+                        }
+                    ]
+                },
+                "agp_report": { //AGP数组（时间，血糖值）
+                    "graph_data_points": [
+                        {
+                            "timestamp": "2026-01-01 00:00:00",
+                            "value": 10
+                        }
+                    ]
+                },
+                "evaluation_text": "postgrandial blood sugar is higher than normal" //评价文本，由AI输出
+            },
+            "monthly_analytics": { //每月数据
+                "avg_glycometabolism": 10.2, //平均血糖值
+                "max_value": 15.3, //最大值
+                "min_value": 5.1, //最小值
+                "sdbc": 7.1, //反映血糖的整体波动性。值越低，说明血糖值越集中，波动越小，控制越平稳。是评估“稳定性”的基础指标。
+                "cv": 0.2, //国际公认的血糖稳定性“金标准” 。它消除了平均血糖水平的影响，能更公平地比较不同人群的波动。 通常认为CV < 36%   表示血糖控制稳定。在产品中，这是衡量“控糖质量”的关键KPI。
+                "mage": 6.2, //揭示“过山车”式的血糖波动。MAGE高，意味着用户经常经历餐后飙升或夜间骤降，这种波动对血管的损害可能比单纯高血糖更大。产品可据此提示用户关注特定餐食或作息。
+                "modd": 6.2, //评估生活作息与血糖的规律性。MODD值低，说明用户每天的饮食、运动、用药非常规律，相同时点的血糖值很接近。是衡量“生活规律性”的绝佳指标。
+                "avg_value_list": [ //血糖图表数据数组（日期、血糖平均值）
+                    {
+                        "static_date": "2026-01-01", // "2026-01-01",
+                        "value": 10
+                    }
+                ],
+                "tir_stats": { //TIR数组（日期、平均值）
+                    "avg_normal_percent": 0.99, //平均正常范围
+                    "avg_tir_list": [
+                        {
+                            "static_date": "2026-01-01", //"2026-01-01"
+                            "value": 99
+                        }
+                    ]
+                },
+                "agp_report": { //AGP数组（时间，血糖值）
+                    "graph_data_points": [
+                        {
+                            "timestamp": "2026-01-01 00:00:00",
+                            "value": 10
+                        }
+                    ]
+                },
+                "evaluation_text": "postgrandial blood sugar is higher than normal" //评价文本，由AI输出
+            }
+        },
+        "skin": { //皮肤分析
+            "latest_analysis": { //最近一次皮肤分析
+                "timestamp": "2026-01-15 15:50:13",
+                "analysis_snapshot": { //分析快照
+                    "skin_score": 80, //总分
+                    "skin_age": 22, //皮肤年龄
+                    "health_level": "Good", //健康等级，分为Excellent,Good,Fair,Poor
+                    "regional_details": { //区域细节
+                        "eyes": { //眼部
+                            "score": 20, //分数
+                            "issues": [
+                                "dark circles",
+                                "dryness",
+                                "wrinkles"
+                            ], //问题   
+                            "evaluation_text": "your dieyue is not good" //评价文本，由AI输出
+                        },
+                        "t_zone": { //T区，脸颊
+                            "score": 20,
+                            "issues": [
+                                "dryness",
+                                "wrinkles"
+                            ], //问题   
+                            "evaluation_text": "your dieyue is not good" //评价文本，由AI输出
+                        },
+                        "u_zone": { //U区， 下巴
+                            "score": 20,
+                            "issues": [
+                                "dryness",
+                                "wrinkles"
+                            ], //问题   
+                            "evaluation_text": "your dieyue is not good" //评价文本，由AI输出
+                        }
+                    }
+                },
+                "evaluation_text": "your dieyue is not good" //评价文本，由AI输出
+            },
+            "daily": { //每日数据
+                "skin_score": 90, //分数
+                "skin_age": 22, //皮肤年龄
+                "health_level": "Good", //健康等级，分为Excellent,Good,Fair,Poor
+                "evaluation_text": "your dieyue is not good" //评价文本，由AI输出
+            },
+            "weekly_stats": { //每周数据
+                "score_trend": [ //一周中有皮肤分析数据的日期和分数
+                    {
+                        "static_date": "2026-01-01",
+                        "skin_score": 90
+                    },
+                    {
+                        "static_date": "2026-01-08",
+                        "skin_score": 80
+                    }
+                ],
+                "evaluation_text": "Balance is almost reached"
+            },
+            "monthly_stats": { //每月数据
+                "score_trend": [ //一个月中有皮肤分析数据的日期和分数
+                    {
+                        "static_date": "2026-01-01",
+                        "skin_score": 90
+                    },
+                    {
+                        "static_date": "2026-01-08",
+                        "skin_score": 80
+                    }
+                ],
+                "evaluation_text": "Balance is almost reached"
+            }
+        },
+        "heart": { //心率分析
+            "realtime_status": { //实时数据
+                "current_heart": 80, //当前心率，单位 BPM
+                "timestamp": "2026-01-15 15:50:13" //当前心率取值时间
+            },
+            "daily_summary": { //每日数据
+                "avg_value": 80, //平均心率，单位 BPM
+                "max_value": 100, //最大心率，单位 BPM
+                "min_value": 60, //最小心率，单位 BPM
+                "value_list": [ //心率图表数据数组（日期、心率值）
+                    {
+                        "timestamp": "2026-01-01 00:00:00", //心率取值时间
+                        "value": 80 //心率值，单位 BPM
+                    }
+                ],
+                "evaluation_text": "Your heart rate is relatively stable today." //评价文本，由AI输出
+            },
+            "weekly_analytics": { //每周数据
+                "avg_value": 80, //平均心率，单位 BPM
+                "max_value": 100, //最大心率，单位 BPM
+                "min_value": 60, //最小心率，单位 BPM
+                "avg_value_list": [ //心率图表数据数组（日期、心率值）
+                    {
+                        "static_date": "2026-01-01", //心率取值时间
+                        "value": 60 //心率值，单位 BPM
+                    }
+                ],
+                "evaluation_text": "Your heart rate is relatively stable this week." //评价文本，由AI输出
+            },
+            "monthly_analytics": { //每月数据
+                "avg_value": 80, //平均心率，单位 BPM
+                "max_value": 100, //最大心率，单位 BPM
+                "min_value": 60, //最小心率，单位 BPM
+                "avg_value_list": [ //心率图表数据数组（日期、心率值）
+                    {
+                        "static_date": "2026-01-01", //心率取值时间
+                        "value": 60 //心率值，单位 BPM
+                    }
+                ],
+                "evaluation_text": "Your heart rate is relatively stable this month." //评价文本，由AI输出
+            }
+        },
+        "oxygen": { //血氧
+            "realtime_status": { //实时数据
+                "current_oxygen": 0.77, //当前血氧
+                "timestamp": "2026-01-15 15:50:13" //当前血氧取值时间
+            },
+            "daily_summary": { //每日数据
+                "max_value": 0.77, //今日最高血氧
+                "min_value": 0.77, //今日最低血氧
+                "avg_value": 0.77, //今日平均血氧
+                "value_list": [ //血氧图表数据数组（日期、血氧值）
+                    {
+                        "timestamp": "2026-01-15 00:00:00", //血氧取值时间
+                        "value": 0.77 //血氧值
+                    }
+                ],
+                "evaluation_text": "Your oxygen intake has increased over the past 9 days." //评价文本，由AI输出
+            },
+            "weekly_analytics": { //每周数据
+                "max_value": 0.77, //时段内血氧最大值
+                "min_value": 0.77, //时段内血氧最小值
+                "avg_value_list": [ //血氧图表数据数组（日期、血氧值）
+                    {
+                        "static_date": "2026-01-15", //日期
+                        "value": 0.77 //日平均血氧值
+                    }
+                ],
+                "evaluation_text": "Your oxygen intake has increased over the past 9 days." //评价文本，由AI输出
+            },
+            "monthly_analytics": { //每月数据
+                "max_value": 0.77, //时段内血氧最大值
+                "min_value": 0.77, //时段内血氧最小值
+                "avg_value_list": [ //血氧图表数据数组（日期、血氧值）
+                    {
+                        "static_date": "2026-01-15", //日期
+                        "value": 0.77 //日平均血氧值
+                    }
+                ],
+                "evaluation_text": "Your oxygen intake has increased over the past 9 days." //评价文本，由AI输出
+            }
+        },
+        "step": { //步数
+            "realtime_status": { //实时数据
+                "current_step": 200, //当前步数
+                "timestamp": "2026-01-15 15:50:13" //当前步数取值时间
+            },
+            "daily_summary": { //每日数据
+                "step_target": 10000, //步数目标
+                "step_calories": 222.0, //消耗卡路里
+                "evaluation_text": "There are more steps today than usual" //评价文本，由AI输出
+            },
+            "weekly_analytics": { //每周数据
+                "step_avg_value": 8000, //步数平均值
+                "step_calories_avg_value": 200.0, //时段内日均步行消耗卡路里
+                "value_list": [ //步数图表数据数组（日期、步数值）
+                    {
+                        "static_date": "2026-01-01", //日期
+                        "value": 8000 //日平均步数值
+                    }
+                ],
+                "evaluation_text": "There are more steps today than usual" //评价文本，由AI输出
+            },
+            "monthly_analytics": { //每月数据
+                "step_avg_value": 8000, //步数平均值
+                "step_calories_avg_value": 200.0, //时段内日均步行消耗卡路里
+                "value_list": [ //步数图表数据数组（日期、步数值）
+                    {
+                        "static_date": "2026-01-01", //日期
+                        "value": 8000 //日平均步数值
+                    }
+                ],
+                "evaluation_text": "There are more steps today than usual" //评价文本，由AI输出
+            }
+        },
+        "sport": { //运动   
+            "realtime_status": { //实时数据
+                "current_sport": "swimming", //当前运动类型
+                "sport_len": 30, //运动分钟
+                "sport_calories": 44.0, //消耗卡路里
+                "heart_list": [ //心率图表数据数组（日期、心率值）
+                    {
+                        "timestamp": "2026-01-01 00:00:00", //心率取值时间
+                        "value": 80 //心率值，单位 BPM
+                    }
+                ],
+                "timestamp": "2026-01-15 15:50:13", //当前运动取值时间
+                "evaluation_text": "You are more active today than yesterday" //评价文本，由AI输出
+            },
+            "daily_summary": { //每日数据
+                "calories_target": 800, //卡路里目标
+                "sport_list": [ //运动图表数据（时间、运动类型、运动时长、消耗卡路里）
+                    {
+                        "timestamp": "2026-01-15 00:00:00", //运动时间
+                        "sport_type": "swimming", //运动类型
+                        "sport_len": 30, //运动时长，分钟
+                        "sport_calories": 44.0 //消耗卡路里
+                    }
+                ],
+                "evaluation_text": "You are more active today than yesterday" //评价文本，由AI输出
+            },
+            "weekly_analytics": { //每周数据
+                "avg_sport_len": 30, //时段内日均运动时长，分钟
+                "avg_sport_calories": 44.0, //时段内日均运动消耗卡路里
+                "value_list": [ //图表数据（日期、运动时长、消耗卡路里）
+                    {
+                        "static_date": "2026-01-01", //运动时间
+                        "sport_len": 30, //运动时长，分钟
+                        "sport_calories": 44.0 //消耗卡路里
+                    }
+                ],
+                "evaluation_text": "You are more active today than yesterday" //评价文本，由AI输出
+            },
+            "monthly_analytics": { //每月数据
+                "avg_sport_len": 0, //时段内日均运动时长，分钟
+                "avg_sport_calories": 0.0, //时段内日均运动消耗卡路里
+                "value_list": [ //图表数据（日期、运动时长、消耗卡路里）
+                    {
+                        "static_date": "2026-01-01", //运动时间
+                        "sport_len": 30, //运动时长，分钟
+                        "sport_calories": 44.0 //消耗卡路里
+                    }
+                ],
+                "evaluation_text": "You are more active today than yesterday" //评价文本，由AI输出
+            }
+        },
+        "calories": { //卡路里
+            "realtime_status": { //实时数据
+                "meal_calories": 6.7, //当前饮食增加卡路里
+                "sport_calories": 44.0, //运动消耗的卡路里
+                "step_calories": 200.0, //日常步行消耗的卡路里
+                "budget_calories": 800.0, //今日卡路里预算
+                "left_calories": 555.3, //剩余卡路里
+                "timestamp": "2026-01-15 15:50:13" //当前取值时间
+            },
+            "daily_summary": { //每日数据
+                "meal_calories": 6.7, //当前饮食增加卡路里
+                "sport_calories": 44.0, //运动消耗的卡路里
+                "step_calories": 200.0, //日常步行消耗的卡路里
+                "budget_calories": 800.0, //今日卡路里预算
+                "left_calories": 555.3, //剩余卡路里
+                "evaluation_text": "Balance is almost reached! Keep going!" //评价文本，由AI输出
+            },
+            "weekly_analytics": { //每周数据
+                "value_list": [ //图表数据（日期、饮食增加卡路里、运动消耗卡路里）
+                    {
+                        "static_date": "2026-01-01", //日期
+                        "meal_calories": 6.7, //饮食增加卡路里
+                        "sport_calories": 44.0, //运动消耗的卡路里
+                        "step_calories": 200.0 //日常步行消耗的卡路里
+                    },
+                    {
+                        "static_date": "2026-01-02", //日期
+                        "meal_calories": 7.0, //饮食增加卡路里
+                        "sport_calories": 44.0, //运动消耗的卡路里
+                        "step_calories": 200.0 //日常步行消耗的卡路里
+                    }
+                ],
+                "balance_count": 4, //平衡天数
+                "evaluation_text": "Balance is almost reached! Keep going!" //评价文本，由AI输出
+            },
+            "monthly_analytics": { //每月数据
+                "value_list": [ //图表数据（日期、饮食增加卡路里、运动消耗卡路里）
+                    {
+                        "static_date": "2026-01-01", //日期
+                        "meal_calories": 6.7, //饮食增加卡路里
+                        "sport_calories": 44.0, //运动消耗的卡路里
+                        "step_calories": 200.0 //日常步行消耗的卡路里
+                    },
+                    {
+                        "static_date": "2026-01-02", //日期
+                        "meal_calories": 7.0, //饮食增加卡路里
+                        "sport_calories": 44.0, //运动消耗的卡路里
+                        "step_calories": 200.0 //日常步行消耗的卡路里
+                    }
+                ],
+                "balance_count": 4, //平衡天数
+                "evaluation_text": "Balance is almost reached! Keep going!" //评价文本，由AI输出
+            }
+        },
+        "sleep": { //睡眠
+            "daily_summary": { //每日数据
+                "sleep_len": 900, //睡眠时长，分钟
+                "sleep_score": 80, //睡眠分数
+                "sleep_begin_time": "2026-01-15 15:50:13", //入睡时间
+                "sleep_end_time": "2026-01-15 16:50:13", //醒来时间
+                "value_list": [ //图表数据（时间、睡眠阶段）
+                    {
+                        "startTime": "2026-01-15 15:50:13", //入睡时间
+                        "endTime": "2026-01-15 16:50:13", //醒来时间
+                        "state": "浅睡" //睡眠类型：1：浅睡、2：深睡、3：清醒、4：快速眼动（rem)
+                    }
+                ],
+                "evaluation_text": "you have a good sleep" //评价文本，由AI输出
+            },
+            "weekly_analytics": { //每周数据
+                "avg_sleep_len": 900, //平均睡眠时长，分钟
+                "avg_sleep_score": 80, //平均睡眠分数
+                "avg_awake_len": 60, //时段内平均清醒时长，分钟
+                "avg_light_len": 60, //时段内平均浅睡时长，分钟
+                "avg_deep_len": 60, //时段内平均深睡时长，分钟
+                "avg_rem_len": 60, //时段内平均快速眼动时长，分钟
+                "avg_begin_time": "2026-01-15 15:50:13", //时段内平均入睡时间
+                "avg_end_time": "2026-01-15 16:50:13", //时段内平均醒来时间
+                "value_list": [ //图表数据（日期、睡眠阶段、睡眠分数）
+                    {
+                        "sleep_begin_time": "2026-01-15 15:50:13", //入睡时间
+                        "sleep_end_time": "2026-01-15 16:50:13", //醒来时间
+                        "sleep_score": 80 //睡眠分数
+                    }
+                ],
+                "evaluation_text": "you have a good sleep" //评价文本，由AI输出
+            },
+            "monthly_analytics": {
+                "avg_sleep_len": 900, //平均睡眠时长，分钟
+                "avg_sleep_score": 80, //平均睡眠分数
+                "avg_awake_len": 60, //时段内平均清醒时长，分钟
+                "avg_light_len": 60, //时段内平均浅睡时长，分钟
+                "avg_deep_len": 60, //时段内平均深睡时长，分钟
+                "avg_rem_len": 60, //时段内平均快速眼动时长，分钟
+                "avg_begin_time": "2026-01-15 15:50:13", //时段内平均入睡时间
+                "avg_end_time": "2026-01-15 16:50:13", //时段内平均醒来时间
+                "value_list": [ //图表数据（日期、睡眠阶段、睡眠分数）
+                    {
+                        "sleep_begin_time": "2026-01-15 15:50:13", //入睡时间
+                        "sleep_end_time": "2026-01-15 16:50:13", //醒来时间
+                        "sleep_score": 80 //睡眠分数
+                    }
+                ],
+                "evaluation_text": "you have a good sleep" //评价文本，由AI输出
+            }
+        },
+        "stress": { //压力
+            "realtime_status": { //实时数据
+                "timestamp": "2026-01-15 15:50:13", //时间戳
+                "stress_value": 30, //压力值
+                "training_len": 60, //训练时长，分钟
+                "avg_heart": 60 //训练期间平均心率
+            },
+            "daily_summary": { //每日数据
+                "value_list": [ //图表数据（时间、压力值、训练时长）
+                    {
+                        "timestamp": "2026-01-15 15:50:13", //时间戳
+                        "stress_value": 30 //压力值
+                    }
+                ],
+                "evaluation_text": "you are in pressure" //评价文本，由AI输出
+            },
+            "weekly_analytics": { //每周数据
+                "stress_avg_value": 40, //平均压力值
+                "value_list": [ //图表数据（日期、压力值）
+                    {
+                        "static_date": "2026-01-01", //日期
+                        "training_len": 60,
+                        "stress_value": 40, //压力值
+                        "avg_heart": 60 //平均心率
+                    }
+                ],
+                "evaluation_text": "you are in pressure" //评价文本，由AI输出
+            },
+            "monthly_analytics": { //每月数据
+                "stress_avg_value": 30, //平均压力值
+                "value_list": [ //图表数据（日期、压力值）
+                    {
+                        "static_date": "2026-01-01", //日期
+                        "training_len": 60,
+                        "stress_value": 40, //压力值
+                        "avg_heart": 60
+                    }
+                ],
+                "evaluation_text": "you are in pressure" //评价文本，由AI输出
+            }
+        },
+        "nutrition_diet": { //拍照识别餐饮
+            "latest_diet_log": { //最新饮食记录
+                "timestamp": "2026-01-15 15:50:13", //时间戳
+                "input_type": "photo", //输入类型：photo、manual
+                "macros_snapshot": { //营养素快照
+                    "calories_kcal": 1000, //卡路里
+                    "protein_g": 10, //蛋白质
+                    "fats_g": 10, //脂肪
+                    "carbs_g": 10 //碳水化合物
+                },
+                "glucose_context": 3.0, //血糖上下文
+                "analysis_report": "you have a good meal" //分析报告
+            }
+        },
+        "health_alerts": { //数据异常警报
+            "alert_list": [
+                {
+                    "alert_data": "stress", //异常的数据名称
+                    "alert_type": "stress_score_low", //异常状态
+                    "remark": "stress_score<70", //异常的补充信息
+                    "timestamp": "2026-01-15 15:50:13", //异常时间
+                    "evaluation_text": "Your stress score is too low" //异常消息,AI输出
+                },
+                {
+                    "alert_data": "heart", //异常的数据名称
+                    "alert_type": "heart_score_low", //异常状态
+                    "remark": "heart_score<70", //异常的补充信息
+                    "timestamp": "2026-01-15 15:50:13", //异常时间
+                    "evaluation_text": "Your heart score is too low" //异常消息,AI输出
+                }
+            ]
+        }
+    }
+}
